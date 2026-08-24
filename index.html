@@ -4,34 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mary Joy B. Labadan — IT Helpdesk &amp; Technical Support Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* Cosmos-inspired dark canvas: black fading to near-black navy */
+    /* Night-sky canvas — ink black fading to pure black, deep space blue
+       surfaces, white for text and every accent. */
     --bg-top:#000000;
-    --bg-bottom:#101828;
-    --bg:#05070c;
-    --surface:#1d293d;
+    --bg-bottom:#00171f;
+    --bg:#00171f;
+    --surface:#003459;
     /* text */
     --text:#ffffff;
-    --text-secondary:#cad5e2;
-    --text-muted:#90a1b9;
-    --line:rgba(101,123,153,0.28);
-    /* accent — Cosmos blue → purple gradient, interactive only */
-    --accent-from:#155dfc;
-    --accent-to:#9810fa;
-    --accent:#155dfc;
-    --accent-light:#2b7fff;
-    --accent-purple:#ad46ff;
+    --text-secondary:#b8bec0;
+    --text-muted:#859093;
+    --line:rgba(255,255,255,0.14);
+    /* accent — white, interactive only. Ink-black text (--on-accent) sits
+       on top of every accent-filled surface, since it's the only color
+       dark enough to read on the bright white fill. */
+    --accent-from:#ffffff;
+    --accent-to:#d1dae1;
+    --accent:#ffffff;
+    --accent-light:#ffffff;
+    --accent-purple:#d1dae1;
     --accent-gradient:linear-gradient(135deg, var(--accent-from), var(--accent-to));
-    --accent-tint:rgba(21,93,252,0.12);
-    --accent-tint-border:rgba(21,93,252,0.35);
-    --glow:0 0 20px rgba(21,93,252,0.35), 0 0 34px rgba(152,16,250,0.22);
+    --accent-tint:rgba(255,255,255,0.10);
+    --accent-tint-border:rgba(255,255,255,0.30);
+    --tint-bg:rgba(0,0,0,0.35);
+    --glow:0 0 20px rgba(255,255,255,0.28), 0 0 34px rgba(209,218,225,0.18);
+    --on-accent:#00171f;
+    --accent-rgb:255,255,255;
     --radius:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    font-family:'Plus Jakarta Sans','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
     color:var(--text-secondary);
     background:linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%) fixed;
     line-height:1.6;
@@ -47,21 +56,63 @@
   /* NAV */
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(0,0,0,0.6);
+    background:rgba(0,23,31,0.72);
     backdrop-filter:saturate(180%) blur(10px);
     border-bottom:1px solid var(--line);
   }
   nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1080px;margin:0 auto;}
   .brand{font-weight:700;font-size:1.05rem;letter-spacing:.2px;}
+  .navlinks-wrap{position:relative;}
   .navlinks{display:flex;gap:28px;list-style:none;}
-  .navlinks a{font-size:.92rem;font-weight:600;color:var(--text-secondary);transition:color .2s;}
-  .navlinks a:hover{color:var(--accent-light);}
+  .navlinks a{font-size:.92rem;font-weight:600;color:var(--text-secondary);}
+  .navlinks a:hover,.navlinks a:focus-visible{color:var(--accent-light);}
+  /* Dynamic hover indicator — a thin gradient line that glides beneath
+     whichever nav link is currently hovered/focused, instead of a plain
+     color-fade. Position/width are set from JS via getBoundingClientRect
+     so it lines up exactly under the hovered link's text. */
+  .nav-indicator{
+    position:absolute;left:0;bottom:-8px;height:2px;width:0;
+    background:var(--accent-gradient);border-radius:2px;
+    opacity:0;
+    transition:left .35s cubic-bezier(.65,0,.35,1), width .35s cubic-bezier(.65,0,.35,1), opacity .2s ease;
+    pointer-events:none;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .nav-indicator{transition:opacity .2s ease;}
+  }
   .nav-cta{
-    background:var(--accent-gradient);color:#ffffff;padding:9px 18px;border-radius:999px;
+    background:var(--accent-gradient);color:var(--on-accent);padding:9px 18px;border-radius:999px;
     font-size:.85rem;font-weight:600;transition:box-shadow .2s, transform .2s;
   }
   .nav-cta:hover{box-shadow:var(--glow);transform:translateY(-1px);}
-  .navtoggle{display:none;background:none;border:none;font-size:1.4rem;color:var(--text);cursor:pointer;}
+  /* Mobile menu button — a hamburger that morphs into an X, matching the
+     accent-tinted "badge" chip look used elsewhere on the site. */
+  .navtoggle{
+    display:none;
+    position:relative;
+    width:38px;height:38px;flex:none;
+    background:var(--accent-tint);
+    border:1px solid var(--accent-tint-border);
+    border-radius:10px;
+    cursor:pointer;
+  }
+  /* Tapered bars — top two full-width, bottom one shorter — matching the
+     reference "list" style hamburger glyph. */
+  .navtoggle .nt-bar{
+    position:absolute;left:9px;right:9px;height:2px;
+    background:var(--accent-light);border-radius:2px;
+    transition:transform .35s cubic-bezier(.65,0,.35,1), opacity .2s ease .1s, right .35s cubic-bezier(.65,0,.35,1);
+  }
+  .navtoggle .nt-bar:nth-child(1){top:13px;}
+  .navtoggle .nt-bar:nth-child(2){top:18px;}
+  .navtoggle .nt-bar:nth-child(3){top:23px;right:16px;}
+  .navtoggle.open .nt-bar{transition:transform .35s cubic-bezier(.65,0,.35,1), opacity .2s ease, right .35s cubic-bezier(.65,0,.35,1);}
+  .navtoggle.open .nt-bar:nth-child(1){top:18px;transform:rotate(45deg);}
+  .navtoggle.open .nt-bar:nth-child(2){opacity:0;transform:scaleX(0);}
+  .navtoggle.open .nt-bar:nth-child(3){top:18px;right:9px;transform:rotate(-45deg);}
+  @media (prefers-reduced-motion: reduce){
+    .navtoggle .nt-bar{transition:none;}
+  }
 
   /* HERO */
   .hero{
@@ -75,79 +126,130 @@
     content:"";
     position:absolute;inset:0;
     background:
-      radial-gradient(circle at 85% 15%, rgba(21,93,252,0.14), transparent 45%),
-      radial-gradient(circle at 8% 95%, rgba(152,16,250,0.11), transparent 40%);
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.06), transparent 45%),
+      radial-gradient(circle at 8% 95%, rgba(0,52,89,0.35), transparent 40%);
     pointer-events:none;
-  }
-  /* Vibrant glow that tracks the cursor — position driven by --mx/--my,
-     set from JS on mousemove. Sits behind .hero-inner (earlier in the DOM)
-     so it never obscures text, and uses screen blending for a punchy,
-     noticeable glow against the dark background. */
-  .hero-spotlight{
-    position:absolute;inset:0;
-    background:radial-gradient(300px circle at var(--mx,50%) var(--my,25%),
-      rgba(80,145,255,0.20),
-      rgba(155,60,255,0.13) 32%,
-      rgba(152,16,250,0.05) 55%,
-      transparent 72%);
-    opacity:0;
-    transition:opacity .7s ease;
-    pointer-events:none;
-    mix-blend-mode:screen;
-  }
-  .hero:hover .hero-spotlight{opacity:.7;}
-  @media (prefers-reduced-motion: reduce){
-    .hero-spotlight{transition:none;}
-  }
-  @media (hover: none){
-    /* Touch devices have no cursor to follow — skip the spotlight entirely. */
-    .hero-spotlight{display:none;}
   }
   .hero-inner{max-width:1080px;margin:0 auto;position:relative;display:grid;grid-template-columns:1.3fr 0.9fr;gap:48px;align-items:center;}
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
+    display:inline-flex;align-items:center;gap:9px;
     background:var(--accent-tint);
     border:1px solid var(--accent-tint-border);
     padding:6px 14px;border-radius:999px;
     font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     color:var(--accent-light);
-    margin-bottom:22px;
+    margin-bottom:24px;
   }
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-gradient);box-shadow:0 0 0 4px rgba(21,93,252,0.22);}
-  .hero h1{font-size:2.7rem;font-weight:800;line-height:1.12;margin-bottom:16px;letter-spacing:-.5px;color:var(--text);}
+  .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--accent-gradient);
+    box-shadow:0 0 0 4px rgba(var(--accent-rgb),0.22);
+  }
+  /* The headline + lead read as one "statement", set off by a spine rule —
+     like a highlighted block of terminal output. */
+  .hero-statement{border-left:3px solid var(--accent);padding-left:22px;}
+  .hero h1{font-size:2.9rem;font-weight:800;line-height:1.12;margin-bottom:16px;letter-spacing:-.5px;color:#ffffff;}
   .hero h1 span{background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero p.lead{font-size:1.08rem;color:var(--text-secondary);max-width:560px;margin-bottom:32px;}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero p.lead{font-size:1.08rem;color:var(--text-secondary);max-width:560px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 26px;}
+  /* Buttons get a faceted, cut-corner "access key" shape — echoes the
+     bracket/badge motif on the profile card. */
   .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:13px 24px;border-radius:10px;font-weight:700;font-size:.92rem;
-    transition:transform .2s, box-shadow .2s, background .2s, border-color .2s, color .2s;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 26px;font-weight:700;font-size:.92rem;
     cursor:pointer;border:none;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
   }
-  .btn-primary{background:var(--accent-gradient);color:#ffffff;}
-  .btn-primary:hover{box-shadow:var(--glow);transform:translateY(-2px);}
+  .btn svg{width:16px;height:16px;flex:none;}
+  .btn-primary{background:var(--accent-gradient);color:var(--on-accent);}
+  .btn-primary:hover{box-shadow:var(--glow);}
   .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-light);transform:translateY(-2px);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-light);}
 
+  /* Quicklinks as small dashed chips instead of bare inline links. */
+  .hero-quicklinks{display:flex;flex-wrap:wrap;gap:10px;}
+  .hero-quicklinks a{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.82rem;font-weight:600;color:var(--text-secondary);
+    background:var(--tint-bg);
+    border:1px dashed var(--line);
+    padding:8px 14px;border-radius:999px;
+  }
+  .hero-quicklinks a:hover{color:var(--accent-light);border-color:var(--accent-tint-border);background:var(--accent-tint);}
+  .hero-quicklinks svg{width:15px;height:15px;flex:none;color:var(--accent-light);}
+
+  /* Hero profile card — redesigned as an "ID badge": a tinted header strip
+     (tag + live status), targeting-reticle corner brackets, a squircle
+     avatar badge, a perforated divider, then an icon-led stat grid instead
+     of plain numbers. */
   .hero-card{
+    position:relative;
     background:var(--surface);
     border:1px solid var(--line);
     border-radius:var(--radius);
-    padding:28px;
+    overflow:hidden;
   }
+  .hero-card::before,.hero-card::after{
+    content:"";
+    position:absolute;
+    width:16px;height:16px;
+    border:2px solid var(--accent);
+    opacity:.5;
+    pointer-events:none;
+    z-index:1;
+  }
+  .hero-card::before{top:8px;left:8px;border-right:none;border-bottom:none;border-radius:6px 0 0 0;}
+  .hero-card::after{bottom:8px;right:8px;border-left:none;border-top:none;border-radius:0 0 6px 0;}
+  .hero-card-topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 22px;
+    background:var(--accent-tint);
+    border-bottom:1px solid var(--accent-tint-border);
+  }
+  .hero-card-tag{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-light);}
+  .hero-card-id{display:flex;align-items:center;gap:16px;padding:24px 24px 20px;}
+  .hero-card .avatar-wrap{position:relative;flex:none;}
   .hero-card .avatar{
-    width:76px;height:76px;border-radius:50%;
+    width:64px;height:64px;border-radius:18px;
     background:var(--accent-gradient);
     display:flex;align-items:center;justify-content:center;
-    font-size:1.6rem;font-weight:800;color:#ffffff;
-    margin-bottom:18px;
+    font-size:1.35rem;font-weight:800;color:var(--on-accent);
+    box-shadow:0 0 0 4px var(--accent-tint);
   }
-  .hero-card h3{font-size:1.05rem;margin-bottom:4px;color:var(--text);}
-  .hero-card p{color:var(--text-secondary);font-size:.88rem;margin-bottom:18px;}
-  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .hero-stats div{border-top:1px solid var(--line);padding-top:12px;}
-  .hero-stats strong{display:block;font-size:1.4rem;font-weight:800;color:var(--text);}
-  .hero-stats span{font-size:.78rem;color:var(--text-secondary);}
+  .avatar-status{
+    position:absolute;bottom:-3px;right:-3px;width:15px;height:15px;border-radius:50%;
+    background:#4ade80;border:3px solid var(--surface);
+  }
+  .hero-card-id-text h3{font-size:1.05rem;margin-bottom:5px;color:var(--text);}
+  .hero-card-id-text p{
+    display:inline-flex;align-items:center;gap:5px;
+    color:var(--text-secondary);font-size:.82rem;
+  }
+  .hero-card-id-text p svg{width:13px;height:13px;flex:none;color:var(--accent-light);}
+  .hero-card-divider{
+    height:1px;margin:0 24px;
+    background-image:linear-gradient(to right, var(--line) 50%, transparent 50%);
+    background-size:9px 1px;
+  }
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 24px 26px;}
+  .stat-tile{display:flex;flex-direction:column;gap:7px;}
+  .stat-icon{
+    width:28px;height:28px;border-radius:8px;
+    background:var(--accent-tint);border:1px solid var(--accent-tint-border);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent-light);
+  }
+  .stat-icon svg{width:14px;height:14px;}
+  .stat-tile strong{display:block;font-size:1.35rem;font-weight:800;color:var(--text);}
+  .stat-tile span{font-size:.76rem;color:var(--text-secondary);}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-muted);opacity:.8;
+  }
+  .scroll-cue svg{width:14px;height:14px;}
+  @media (max-width:860px){ .scroll-cue{display:none;} }
 
   section{padding:88px 0;}
   .section-head{max-width:640px;margin:0 auto 48px;text-align:center;}
@@ -155,61 +257,133 @@
     font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     color:var(--accent-light);margin-bottom:10px;
   }
-  .section-head h2{font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-.4px;margin-bottom:12px;}
+  .section-head h2{font-size:1.9rem;font-weight:800;color:var(--text);letter-spacing:.01em;margin-bottom:12px;text-transform:uppercase;}
   .section-head p{color:var(--text-secondary);font-size:1rem;}
 
   /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
-  .about-text p{color:var(--text-secondary);font-size:1rem;margin-bottom:16px;}
-  .about-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .fact{
-    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:stretch;}
+  .about-text{
+    position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    border-left:5px solid var(--accent);
+    padding:40px 34px 34px 42px;
+    overflow:hidden;
   }
-  .fact .num{font-size:1.5rem;font-weight:800;color:var(--text);}
-  .fact .label{font-size:.82rem;color:var(--text-secondary);margin-top:2px;}
+  .about-text::before{
+    content:"\201C";
+    position:absolute;top:-38px;left:14px;
+    font-family:Georgia,'Times New Roman',serif;font-size:9rem;font-weight:800;
+    color:var(--accent);opacity:.12;line-height:1;pointer-events:none;
+  }
+  .about-text p{position:relative;z-index:1;color:var(--text-secondary);font-size:1rem;margin-bottom:16px;}
+  .about-text p:last-child{margin-bottom:0;}
+
+  .about-stats{display:flex;flex-direction:column;}
+  .about-stats .stats-kicker{
+    font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-muted);margin-bottom:6px;
+  }
+  .about-stats-rail{position:relative;padding-left:6px;}
+  .about-stats-rail::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line);}
+  .stat-row{
+    position:relative;display:flex;align-items:center;gap:18px;
+    padding:16px 10px 16px 32px;border-bottom:1px solid var(--line);
+    border-radius:8px;transition:background .2s;
+  }
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row:hover{background:var(--accent-tint);}
+  .stat-marker{
+    position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:15px;height:15px;border-radius:50%;
+    background:var(--accent-gradient);box-shadow:0 0 0 4px var(--bg);
+  }
+  .stat-num{
+    font-size:1.85rem;font-weight:800;letter-spacing:-.5px;white-space:nowrap;
+    min-width:112px;
+  }
+  .stat-label{color:var(--text-secondary);font-size:.9rem;}
 
   /* SKILLS */
-  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .skills-grid{
+    display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:24px;
+  }
+  .skill-card:nth-child(1){grid-column:1;grid-row:1 / 3;}
+  .skill-card:nth-child(2){grid-column:2;grid-row:1;}
+  .skill-card:nth-child(3){grid-column:2;grid-row:2;}
   .skill-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    position:relative;overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:var(--radius);
     padding:28px;transition:transform .2s, border-color .2s;
   }
-  .skill-card:hover{transform:translateY(-4px);border-color:var(--accent-tint-border);}
+  .skill-card:hover{transform:translateY(-4px);border-color:var(--accent-tint-border);border-top-color:var(--accent);}
+  .skill-card::after{
+    content:attr(data-index);
+    position:absolute;top:-18px;right:10px;z-index:0;
+    font-family:Georgia,'Times New Roman',serif;font-size:6rem;font-weight:800;
+    color:var(--accent);opacity:.08;line-height:1;pointer-events:none;
+  }
   .skill-card .icon{
+    position:relative;z-index:1;
     width:44px;height:44px;border-radius:10px;
     background:var(--accent-gradient);
-    display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:1.15rem;font-weight:800;
+    display:flex;align-items:center;justify-content:center;color:var(--on-accent);
     margin-bottom:16px;
   }
-  .skill-card h3{font-size:1.05rem;color:var(--text);margin-bottom:12px;}
-  .tag-list{display:flex;flex-wrap:wrap;gap:8px;}
-  .tag{
-    font-size:.78rem;font-weight:600;color:var(--text-secondary);
-    background:rgba(0,0,0,0.35);border:1px solid var(--line);
-    padding:6px 11px;border-radius:999px;
+  .skill-card .icon svg{display:block;width:22px;height:22px;}
+  .skill-card h3{
+    position:relative;z-index:1;
+    font-size:.98rem;font-weight:800;color:var(--text);margin-bottom:12px;
+    text-transform:uppercase;letter-spacing:.05em;
   }
+  .tag-list{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-size:.72rem;font-weight:600;color:var(--text-secondary);
+    background:var(--tint-bg);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;
+    text-transform:uppercase;letter-spacing:.03em;
+    transition:transform .15s, border-color .15s, background .15s, color .15s;
+  }
+  .tag:hover{transform:translateY(-2px);border-color:var(--accent-tint-border);background:var(--accent-tint);color:var(--text);}
 
   /* EXPERIENCE */
-  .timeline{position:relative;max-width:820px;margin:0 auto;}
-  .timeline::before{
-    content:"";position:absolute;left:22px;top:6px;bottom:6px;width:2px;
-    background:var(--line);
+  .timeline{position:relative;max-width:900px;margin:0 auto;}
+  .tl-item{
+    display:grid;grid-template-columns:140px 28px 1fr;grid-template-areas:"years rail card";
+    column-gap:18px;padding-bottom:36px;
   }
-  .tl-item{position:relative;padding:0 0 40px 64px;}
   .tl-item:last-child{padding-bottom:0;}
+  .tl-years{
+    grid-area:years;text-align:right;padding-top:7px;
+    font-size:.86rem;font-weight:700;color:var(--text-muted);line-height:1.4;
+  }
+  .tl-item.current .tl-years{color:var(--text);}
+  .tl-rail{grid-area:rail;position:relative;}
+  .tl-rail::before{
+    content:"";position:absolute;top:20px;bottom:-36px;left:50%;transform:translateX(-50%);
+    width:2px;background:var(--line);
+  }
+  .tl-item:last-child .tl-rail::before{content:none;}
   .tl-dot{
-    position:absolute;left:12px;top:2px;width:22px;height:22px;border-radius:50%;
+    position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    display:block;width:16px;height:16px;border-radius:50%;
     background:var(--surface);border:3px solid var(--text-muted);
     box-shadow:0 0 0 5px var(--bg);
   }
-  .tl-item.current .tl-dot{background:var(--accent-gradient);border-color:var(--accent);box-shadow:0 0 0 5px var(--bg), var(--glow);}
+  .tl-item.current .tl-dot{background:var(--accent-gradient);border-color:transparent;box-shadow:0 0 0 5px var(--bg), var(--glow);}
   .tl-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;
+    grid-area:card;position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 26px;transition:border-color .2s, transform .2s;
   }
-  .tl-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+  .tl-item.current .tl-card{border-left:4px solid var(--accent);}
+  .tl-card:hover{transform:translateX(3px);border-color:var(--accent-tint-border);}
+  .tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px;}
   .tl-role{font-size:1.08rem;font-weight:700;color:var(--text);}
-  .tl-date{font-size:.8rem;font-weight:700;color:var(--text);background:rgba(0,0,0,0.35);border:1px solid var(--line);padding:4px 12px;border-radius:999px;white-space:nowrap;}
-  .tl-item.current .tl-date{background:var(--accent-gradient);border-color:transparent;color:#ffffff;}
+  .tl-badge{
+    font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--on-accent);background:var(--accent-gradient);
+    padding:3px 10px;border-radius:999px;white-space:nowrap;
+  }
   .tl-org{font-size:.92rem;font-weight:600;color:var(--text-secondary);margin-bottom:12px;}
   .tl-card ul{padding-left:18px;color:var(--text-secondary);font-size:.92rem;}
   .tl-card li{margin-bottom:6px;}
@@ -221,7 +395,7 @@
     overflow:hidden;transition:transform .2s, border-color .2s;
   }
   .cert-card:hover{transform:translateY(-4px);border-color:var(--accent-tint-border);}
-  .cert-thumb{aspect-ratio:4/3;overflow:hidden;background:rgba(0,0,0,0.4);border-bottom:1px solid var(--line);}
+  .cert-thumb{aspect-ratio:4/3;overflow:hidden;background:var(--tint-bg);border-bottom:1px solid var(--line);}
   .cert-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
   .cert-body{padding:20px 22px 22px;}
   .cert-body h3{font-size:1rem;color:var(--text);margin-bottom:6px;line-height:1.35;}
@@ -240,34 +414,56 @@
   #contact .section-head h2{color:var(--text);}
   #contact .section-head p{color:var(--text-secondary);}
   #contact .kicker{color:var(--accent-light);}
-  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;}
-  .contact-info-list{display:flex;flex-direction:column;gap:18px;margin-top:8px;}
-  .contact-info-item{
-    display:flex;gap:14px;align-items:flex-start;
+  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start;}
+  /* Contact panels reuse the profile card's "badge" language — tinted
+     topbar + corner brackets — so the section reads as part of the same
+     system instead of a separate style. */
+  .contact-channels{
+    position:relative;
     background:var(--surface);border:1px solid var(--line);
-    padding:16px 18px;border-radius:12px;
+    border-radius:var(--radius);overflow:hidden;
   }
-  .contact-info-item .ci-icon{
-    width:38px;height:38px;border-radius:9px;flex:none;
-    background:var(--accent-tint);color:var(--accent-light);
-    display:flex;align-items:center;justify-content:center;font-size:1.05rem;
+  .contact-channels::before,.contact-channels::after,
+  form.contact-form::before,form.contact-form::after{
+    content:"";
+    position:absolute;
+    width:16px;height:16px;
+    border:2px solid var(--accent);
+    opacity:.5;
+    pointer-events:none;
+    z-index:1;
   }
-  .contact-info-item .ci-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:2px;}
-  .contact-info-item .ci-value{font-size:.96rem;font-weight:600;color:var(--text);}
-  .contact-info-item a.ci-value{color:var(--accent-light);}
-  .contact-info-item a.ci-value:hover{color:var(--accent-purple);}
-  .contact-info-item .ci-value.ci-accent{color:var(--accent-light);font-weight:600;}
+  .contact-channels::before,form.contact-form::before{top:8px;left:8px;border-right:none;border-bottom:none;border-radius:6px 0 0 0;}
+  .contact-channels::after,form.contact-form::after{bottom:8px;right:8px;border-left:none;border-top:none;border-radius:0 0 6px 0;}
+  .cc-row{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:18px 22px;
+    border-bottom:1px dashed var(--line);
+  }
+  .cc-row:last-child{border-bottom:none;}
+  .cc-icon{
+    width:36px;height:36px;border-radius:9px;flex:none;
+    background:var(--accent-tint);border:1px solid var(--accent-tint-border);color:var(--accent-light);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cc-icon svg{width:16px;height:16px;}
+  .cc-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:3px;}
+  .cc-value{font-size:.94rem;font-weight:600;color:var(--text);}
+  a.cc-value{color:var(--accent-light);}
+  a.cc-value:hover{color:var(--accent-purple);}
 
   form.contact-form{
+    position:relative;
     background:var(--surface);border:1px solid var(--line);
-    border-radius:var(--radius);padding:28px;
+    border-radius:var(--radius);overflow:hidden;
   }
+  .contact-form-body{padding:26px 26px 28px;}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
   .form-field{display:flex;flex-direction:column;gap:6px;}
   .form-field.full{grid-column:1 / -1;}
   label{font-size:.8rem;font-weight:600;color:var(--text-secondary);}
   input,textarea{
-    background:rgba(0,0,0,0.35);
+    background:var(--tint-bg);
     border:1px solid var(--line);border-radius:9px;
     padding:11px 13px;font-size:.92rem;font-family:inherit;color:var(--text);
     outline:none;transition:border-color .2s, box-shadow .2s;
@@ -293,7 +489,7 @@
     width:64px;height:64px;margin:0 auto 18px;border-radius:50%;
     background:var(--accent-gradient);
     display:flex;align-items:center;justify-content:center;
-    font-size:1.8rem;font-weight:800;color:#fff;
+    font-size:1.8rem;font-weight:800;color:var(--on-accent);
     box-shadow:var(--glow);
   }
   .form-success h3{font-size:1.25rem;color:var(--text);margin-bottom:10px;}
@@ -309,10 +505,46 @@
   @media (max-width:860px){
     .hero-inner{grid-template-columns:1fr;}
     .about-grid{grid-template-columns:1fr;}
-    .skills-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;grid-template-rows:none;}
+    .skill-card{grid-column:auto !important;grid-row:auto !important;}
     .contact-grid{grid-template-columns:1fr;}
     .form-row{grid-template-columns:1fr;}
-    .navlinks{display:none;}
+    .navtoggle{display:block;}
+    .nav-cta{display:none;}
+    /* Mobile dropdown: a panel that unfurls from under the header, with
+       each link cascading in on its own slight delay. */
+    .navlinks-wrap{
+      position:absolute;top:100%;left:0;right:0;
+      max-height:0;overflow:hidden;
+      background:var(--surface);
+      border-bottom:1px solid var(--line);
+      transition:max-height .45s cubic-bezier(.65,0,.35,1);
+    }
+    .navlinks-wrap.open{max-height:400px;}
+    .navlinks{flex-direction:column;gap:0;padding:6px 24px 18px;}
+    .navlinks li{
+      opacity:0;transform:translateY(-10px);
+      transition:opacity .35s ease, transform .35s ease;
+    }
+    .navlinks-wrap.open li{opacity:1;transform:translateY(0);}
+    .navlinks-wrap.open li:nth-child(1){transition-delay:.06s;}
+    .navlinks-wrap.open li:nth-child(2){transition-delay:.11s;}
+    .navlinks-wrap.open li:nth-child(3){transition-delay:.16s;}
+    .navlinks-wrap.open li:nth-child(4){transition-delay:.21s;}
+    .navlinks-wrap.open li:nth-child(5){transition-delay:.26s;}
+    .navlinks a{display:block;padding:13px 0;border-bottom:1px dashed var(--line);}
+    .navlinks li:last-child a{border-bottom:none;}
+    .nav-indicator{display:none;}
+    @media (prefers-reduced-motion: reduce){
+      .navlinks-wrap{transition:none;}
+      .navlinks li{transition:none;opacity:1;transform:none;}
+    }
+    .tl-item{
+      grid-template-columns:24px 1fr;
+      grid-template-areas:"rail years" "rail card";
+      column-gap:14px;
+    }
+    .tl-years{text-align:left;padding-top:0;margin-bottom:6px;font-size:.8rem;}
   }
   @media (max-width:520px){
     .hero h1{font-size:2.1rem;}
@@ -324,41 +556,98 @@
 <header>
   <nav>
     <div class="brand gradient-text">Mary Joy B. Labadan</div>
-    <ul class="navlinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="navlinks-wrap" id="navLinksWrap">
+      <ul class="navlinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="nav-indicator" id="navIndicator"></span>
+    </div>
     <a class="nav-cta" href="#contact">Get in touch</a>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinksWrap">
+      <span class="nt-bar"></span><span class="nt-bar"></span><span class="nt-bar"></span>
+    </button>
   </nav>
 </header>
 
 <section class="hero" id="heroSection">
-  <div class="hero-spotlight" id="heroSpotlight"></div>
   <div class="hero-inner">
     <div>
       <div class="eyebrow"><span class="dot"></span> Open to new opportunities</div>
-      <h1>IT Helpdesk &amp; <span>Technical Support</span> Professional</h1>
-      <p class="lead">Over 8 years of experience across enterprise IT support, technical account management, and customer service — skilled in Microsoft 365 administration, identity &amp; access management, endpoint device management, and enterprise ticketing systems.</p>
+      <div class="hero-statement">
+        <h1>IT Helpdesk &amp; <span>Technical Support</span> Professional</h1>
+        <p class="lead">Over 8 years of experience across enterprise IT support, technical account management, and customer service — skilled in Microsoft 365 administration, identity &amp; access management, endpoint device management, and enterprise ticketing systems.</p>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#" id="downloadResumeBtn">Download Resume</a>
-        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        <a class="btn btn-primary" href="#" id="downloadResumeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path></svg>
+          Download Resume
+        </a>
+        <a class="btn btn-ghost" href="#contact">
+          Contact Me
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+      <div class="hero-quicklinks">
+        <a href="mailto:mryjybrcia@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>
+          mryjybrcia@gmail.com
+        </a>
+        <a href="tel:+639482927936">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          0948 292 7936
+        </a>
+        <a href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Quezon City, PH
+        </a>
       </div>
     </div>
     <div class="hero-card">
-      <div class="avatar">MJ</div>
-      <h3>Mary Joy B. Labadan</h3>
-      <p>Quezon City, Philippines</p>
+      <div class="hero-card-topbar">
+        <span class="hero-card-tag">Profile</span>
+      </div>
+      <div class="hero-card-id">
+        <div class="avatar-wrap">
+          <div class="avatar">MJ</div>
+          <div class="avatar-status" title="Available now"></div>
+        </div>
+        <div class="hero-card-id-text">
+          <h3>Mary Joy B. Labadan</h3>
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Quezon City, Philippines
+          </p>
+        </div>
+      </div>
+      <div class="hero-card-divider"></div>
       <div class="hero-stats">
-        <div><strong>8+ yrs</strong><span>IT &amp; Support Experience</span></div>
-        <div><strong>21</strong><span>Agents Led as Team Lead</span></div>
-        <div><strong>5</strong><span>Enterprise Support Roles</span></div>
-        <div><strong>MERN</strong><span>+ Laravel Dev Skills</span></div>
+        <div class="stat-tile">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+          <strong>8+ yrs</strong><span>IT &amp; Support Experience</span>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+          <strong>21</strong><span>Agents Led as Team Lead</span>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+          <strong>5</strong><span>Enterprise Support Roles</span>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+          <strong>MERN</strong><span>+ Laravel Dev Skills</span>
+        </div>
       </div>
     </div>
   </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+    Scroll
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+  </a>
 </section>
 
 <section id="about">
@@ -372,11 +661,30 @@
         <p>IT Helpdesk and Technical Support professional with over 8 years of experience across enterprise IT support, technical account management, and customer service. Skilled in Microsoft 365 administration, identity and access management (Azure AD, Okta), endpoint device management (JAMF, Intune), and ticketing systems (ServiceNow).</p>
         <p>Proven track record leading support teams, resolving complex technical issues, and delivering high-quality service in fast-paced, deadline-driven environments.</p>
       </div>
-      <div class="about-facts">
-        <div class="fact"><div class="num">6</div><div class="label">Companies &amp; Accounts Supported</div></div>
-        <div class="fact"><div class="num">2016</div><div class="label">Started IT &amp; Support Career</div></div>
-        <div class="fact"><div class="num">M365</div><div class="label">Core Admin Platform</div></div>
-        <div class="fact"><div class="num">Azure / Okta</div><div class="label">Identity &amp; Access Mgmt</div></div>
+      <div class="about-stats">
+        <div class="stats-kicker">At a Glance</div>
+        <div class="about-stats-rail">
+          <div class="stat-row">
+            <div class="stat-marker"></div>
+            <div class="stat-num gradient-text">6</div>
+            <div class="stat-label">Companies &amp; Accounts Supported</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-marker"></div>
+            <div class="stat-num gradient-text">2016</div>
+            <div class="stat-label">Started IT &amp; Support Career</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-marker"></div>
+            <div class="stat-num gradient-text">M365</div>
+            <div class="stat-label">Core Admin Platform</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-marker"></div>
+            <div class="stat-num gradient-text">Azure / Okta</div>
+            <div class="stat-label">Identity &amp; Access Mgmt</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -390,8 +698,10 @@
       <p>A blend of enterprise IT support expertise, leadership, and hands-on development skills.</p>
     </div>
     <div class="skills-grid">
-      <div class="skill-card">
-        <div class="icon">IT</div>
+      <div class="skill-card" data-index="01">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><line x1="8" y1="20" x2="16" y2="20"></line><line x1="12" y1="16" x2="12" y2="20"></line></svg>
+        </div>
         <h3>Technical Skills</h3>
         <div class="tag-list">
           <span class="tag">Microsoft 365 Administration</span>
@@ -399,14 +709,21 @@
           <span class="tag">Okta Access Management</span>
           <span class="tag">ServiceNow</span>
           <span class="tag">JAMF (Mac Device Mgmt)</span>
-          <span class="tag">Microsoft Intune</span>
+          <span class="tag">Intune Management</span>
           <span class="tag">Google Workspace</span>
           <span class="tag">VoIP &amp; PBX Configuration</span>
-          <span class="tag">Zoom / Slack / TeamViewer / ConnectWise</span>
+          <span class="tag">Slack</span>
+          <span class="tag">Zoom / TeamViewer / ConnectWise</span>
+          <span class="tag">GoHighLevel</span>
+          <span class="tag">ClickUp</span>
+          <span class="tag">Keeper Management</span>
+          <span class="tag">Amazon Seller Central</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="icon">★</div>
+      <div class="skill-card" data-index="02">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><polyline points="8.5 13.5 7 22 12 19 17 22 15.5 13.5"></polyline></svg>
+        </div>
         <h3>Professional Skills</h3>
         <div class="tag-list">
           <span class="tag">Technical Troubleshooting</span>
@@ -416,14 +733,18 @@
           <span class="tag">Data Encoding &amp; Typing</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="icon">&lt;/&gt;</div>
+      <div class="skill-card" data-index="03">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </div>
         <h3>Development Skills</h3>
         <div class="tag-list">
           <span class="tag">MERN Stack</span>
           <span class="tag">Laravel</span>
           <span class="tag">PHP</span>
           <span class="tag">Tailwind CSS</span>
+          <span class="tag">AI Automation</span>
+          <span class="tag">AppScript Configuration</span>
         </div>
       </div>
     </div>
@@ -439,11 +760,12 @@
     <div class="timeline">
 
       <div class="tl-item current">
-        <div class="tl-dot"></div>
+        <div class="tl-years">Sep 2023 – Present</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-card">
           <div class="tl-head">
             <div class="tl-role">Level II IT Helpdesk Analyst</div>
-            <div class="tl-date">Sep 2023 – Present</div>
+            <span class="tl-badge">Current</span>
           </div>
           <div class="tl-org">Astreya PH</div>
           <ul>
@@ -460,11 +782,11 @@
       </div>
 
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-years">Dec 2021 – Dec 2022</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-card">
           <div class="tl-head">
             <div class="tl-role">IT Technical Assistant</div>
-            <div class="tl-date">Dec 2021 – Dec 2022</div>
           </div>
           <div class="tl-org">Greenbox Loans Inc. (c/o Visaya KPO)</div>
           <ul>
@@ -480,11 +802,11 @@
       </div>
 
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-years">Aug 2020 – Nov 2022</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-card">
           <div class="tl-head">
             <div class="tl-role">Team Lead – Assurant Account</div>
-            <div class="tl-date">Aug 2020 – Nov 2022</div>
           </div>
           <div class="tl-org">Transworld Systems Inc., MOA, Pasay City</div>
           <ul>
@@ -496,11 +818,11 @@
       </div>
 
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-years">Aug 2019 – Aug 2020</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-card">
           <div class="tl-head">
             <div class="tl-role">Customer Service Representative II – Anthem Healthcare</div>
-            <div class="tl-date">Aug 2019 – Aug 2020</div>
           </div>
           <div class="tl-org">Legato Philippines</div>
           <ul>
@@ -511,11 +833,11 @@
       </div>
 
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-years">Apr 2018 – May 2019</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-card">
           <div class="tl-head">
             <div class="tl-role">Customer Support Representative II – Airbnb Account</div>
-            <div class="tl-date">Apr 2018 – May 2019</div>
           </div>
           <div class="tl-org">TELUS International Philippines</div>
           <ul>
@@ -526,11 +848,11 @@
       </div>
 
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-years">Mar 2016 – Mar 2018</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-card">
           <div class="tl-head">
             <div class="tl-role">Technical Support Representative – Microsoft Account</div>
-            <div class="tl-date">Mar 2016 – Mar 2018</div>
           </div>
           <div class="tl-org">Concentrix Philippines</div>
           <ul>
@@ -615,35 +937,36 @@
       <p>Open to IT support, helpdesk, and technical account management opportunities.</p>
     </div>
     <div class="contact-grid">
-      <div>
-        <div class="contact-info-list">
-          <div class="contact-info-item">
-            <div class="ci-icon">✉</div>
-            <div>
-              <div class="ci-label">Email</div>
-              <a class="ci-value" href="mailto:mryjybrcia@gmail.com">mryjybrcia@gmail.com</a>
-            </div>
+      <div class="contact-channels">
+        <div class="hero-card-topbar">
+          <span class="hero-card-tag">Contact Channels</span>
+        </div>
+        <div class="cc-row">
+          <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg></div>
+          <div>
+            <div class="cc-label">Email</div>
+            <a class="cc-value" href="mailto:mryjybrcia@gmail.com">mryjybrcia@gmail.com</a>
           </div>
-          <div class="contact-info-item">
-            <div class="ci-icon">☎</div>
-            <div>
-              <div class="ci-label">Phone</div>
-              <a class="ci-value" href="tel:+639482927936">0948 292 7936</a>
-            </div>
+        </div>
+        <div class="cc-row">
+          <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+          <div>
+            <div class="cc-label">Phone</div>
+            <a class="cc-value" href="tel:+639482927936">0948 292 7936</a>
           </div>
-          <div class="contact-info-item">
-            <div class="ci-icon">📍</div>
-            <div>
-              <div class="ci-label">Location</div>
-              <div class="ci-value ci-accent">88 Sta. Isabel St., Gulod, Novaliches, Quezon City 1117</div>
-            </div>
+        </div>
+        <div class="cc-row">
+          <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+          <div>
+            <div class="cc-label">Location</div>
+            <div class="cc-value">88 Sta. Isabel St., Gulod, Novaliches, Quezon City 1117</div>
           </div>
-          <div class="contact-info-item">
-            <div class="ci-icon">📄</div>
-            <div>
-              <div class="ci-label">Resume</div>
-              <a class="ci-value" href="#" id="downloadResumeBtn2">Download PDF</a>
-            </div>
+        </div>
+        <div class="cc-row">
+          <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+          <div>
+            <div class="cc-label">Resume</div>
+            <a class="cc-value" href="#" id="downloadResumeBtn2">Download PDF</a>
           </div>
         </div>
       </div>
@@ -654,39 +977,45 @@
           <input type="hidden" name="from_name" value="Mary Joy's Portfolio Site">
           <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off">
 
-          <div id="formFields">
-            <div class="form-row">
-              <div class="form-field">
-                <label for="fname">Your Name</label>
-                <input type="text" id="fname" name="name" placeholder="Juan Dela Cruz" required>
-              </div>
-              <div class="form-field">
-                <label for="femail">Your Email</label>
-                <input type="email" id="femail" name="email" placeholder="you@example.com" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field full">
-                <label for="fsubject">Subject</label>
-                <input type="text" id="fsubject" name="subject" placeholder="Job opportunity / inquiry">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field full">
-                <label for="fmessage">Message</label>
-                <textarea id="fmessage" name="message" placeholder="Write your message here..." required></textarea>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
-            <p class="form-note" id="formNote">Submissions are delivered straight to Mary Joy's inbox via Web3Forms — no email app required, and no activation step needed.</p>
-            <p class="form-error" id="formError" role="alert" hidden></p>
+          <div class="hero-card-topbar">
+            <span class="hero-card-tag">Send a Message</span>
           </div>
 
-          <div id="formSuccess" class="form-success" hidden>
-            <div class="form-success-icon">✓</div>
-            <h3>Message Sent!</h3>
-            <p>Thanks for reaching out — your message is on its way to Mary Joy. She'll get back to you soon.</p>
-            <button type="button" class="btn btn-ghost" id="sendAnotherBtn">Send Another Message</button>
+          <div class="contact-form-body">
+            <div id="formFields">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="fname">Your Name</label>
+                  <input type="text" id="fname" name="name" placeholder="Juan Dela Cruz" required>
+                </div>
+                <div class="form-field">
+                  <label for="femail">Your Email</label>
+                  <input type="email" id="femail" name="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field full">
+                  <label for="fsubject">Subject</label>
+                  <input type="text" id="fsubject" name="subject" placeholder="Job opportunity / inquiry">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field full">
+                  <label for="fmessage">Message</label>
+                  <textarea id="fmessage" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
+              <p class="form-note" id="formNote">Submissions are delivered straight to Mary Joy's inbox via Web3Forms — no email app required, and no activation step needed.</p>
+              <p class="form-error" id="formError" role="alert" hidden></p>
+            </div>
+
+            <div id="formSuccess" class="form-success" hidden>
+              <div class="form-success-icon">✓</div>
+              <h3>Message Sent!</h3>
+              <p>Thanks for reaching out — your message is on its way to Mary Joy. She'll get back to you soon.</p>
+              <button type="button" class="btn btn-ghost" id="sendAnotherBtn">Send Another Message</button>
+            </div>
           </div>
         </form>
       </div>
@@ -702,52 +1031,72 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Hero spotlight: a vibrant glow that follows the cursor with a smooth,
-  // slightly trailing motion (eased toward the pointer each frame rather
-  // than snapping straight to it).
+  // Mobile nav toggle — opens/closes the cascading dropdown and morphs the
+  // hamburger icon into an X.
   (function(){
-    const heroSection = document.getElementById('heroSection');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const noHover = window.matchMedia('(hover: none)').matches;
-    if (!heroSection || reduceMotion || noHover) return;
+    const toggle = document.getElementById('navToggle');
+    const wrap = document.getElementById('navLinksWrap');
+    if (!toggle || !wrap) return;
 
-    let targetX = 50, targetY = 25;
-    let currentX = 50, currentY = 25;
-    let rafId = null;
-
-    function tick(){
-      // Ease the current position toward the target — creates a soft,
-      // smooth "catch up" trail instead of jumping straight to the cursor.
-      currentX += (targetX - currentX) * 0.045;
-      currentY += (targetY - currentY) * 0.045;
-      heroSection.style.setProperty('--mx', currentX + '%');
-      heroSection.style.setProperty('--my', currentY + '%');
-      rafId = requestAnimationFrame(tick);
+    function closeMenu(){
+      toggle.classList.remove('open');
+      wrap.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function openMenu(){
+      toggle.classList.add('open');
+      wrap.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
     }
 
-    heroSection.addEventListener('mousemove', function(e){
-      const rect = heroSection.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width) * 100;
-      targetY = ((e.clientY - rect.top) / rect.height) * 100;
-      if (rafId === null) rafId = requestAnimationFrame(tick);
+    toggle.addEventListener('click', function(){
+      if (wrap.classList.contains('open')) closeMenu(); else openMenu();
     });
-
-    heroSection.addEventListener('mouseenter', function(e){
-      const rect = heroSection.getBoundingClientRect();
-      // Start the glow right where the cursor entered, not from the default
-      // center, so it doesn't visibly slide in from an arbitrary point.
-      currentX = targetX = ((e.clientX - rect.left) / rect.width) * 100;
-      currentY = targetY = ((e.clientY - rect.top) / rect.height) * 100;
-      heroSection.style.setProperty('--mx', currentX + '%');
-      heroSection.style.setProperty('--my', currentY + '%');
-      if (rafId === null) rafId = requestAnimationFrame(tick);
+    wrap.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', closeMenu);
     });
-
-    heroSection.addEventListener('mouseleave', function(){
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+    document.addEventListener('click', function(e){
+      if (wrap.classList.contains('open') && !wrap.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
       }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && wrap.classList.contains('open')) closeMenu();
+    });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth > 860) closeMenu();
+    });
+  })();
+
+  // Nav hover indicator — a thin line that glides to sit under whichever
+  // nav link is hovered or keyboard-focused, instead of just fading color.
+  (function(){
+    const wrap = document.querySelector('.navlinks-wrap');
+    const indicator = document.getElementById('navIndicator');
+    const links = wrap ? wrap.querySelectorAll('.navlinks a') : [];
+    if (!wrap || !indicator || !links.length) return;
+
+    function moveIndicatorTo(link){
+      const wrapRect = wrap.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      indicator.style.left = (linkRect.left - wrapRect.left) + 'px';
+      indicator.style.width = linkRect.width + 'px';
+      indicator.style.opacity = '1';
+    }
+
+    function hideIndicator(){
+      indicator.style.opacity = '0';
+    }
+
+    links.forEach(function(link){
+      link.addEventListener('mouseenter', function(){ moveIndicatorTo(link); });
+      link.addEventListener('focus', function(){ moveIndicatorTo(link); });
+    });
+    wrap.addEventListener('mouseleave', function(){
+      if (!wrap.contains(document.activeElement)) hideIndicator();
+    });
+    wrap.addEventListener('focusout', function(){
+      if (!wrap.contains(document.activeElement)) hideIndicator();
     });
   })();
 
