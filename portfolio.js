@@ -199,54 +199,6 @@ function setupContact() {
       });
     }
   }
-
-  const form = $('#contact-form');
-  const fields = $('#fields');
-  const submit = $('button[type="submit"]', form);
-  const label = $('span', submit);
-  const error = $('.send-error');
-  const success = $('.success');
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (submit.disabled || form.elements.botcheck.checked) return;
-    for (const field of [form.elements.namedItem('name'), form.elements.message]) {
-      if (!field.value.trim()) {
-        field.value = '';
-        field.reportValidity();
-        return;
-      }
-    }
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    error.hidden = true;
-    submit.disabled = true;
-    label.textContent = 'Sending…';
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-        signal: controller.signal
-      });
-      if (!response.ok || !(await response.json()).success) throw new Error('Submission failed');
-      fields.hidden = true;
-      success.hidden = false;
-      success.focus();
-    } catch {
-      error.hidden = false;
-    } finally {
-      clearTimeout(timeout);
-      submit.disabled = false;
-      label.textContent = 'Send message';
-    }
-  });
-  form.addEventListener('reset', () => {
-    fields.hidden = false;
-    success.hidden = true;
-    error.hidden = true;
-    form.elements.namedItem('name').focus();
-  });
 }
 
 // This local FAQ never submits a visitor’s questions to a service.

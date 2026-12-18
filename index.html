@@ -321,26 +321,29 @@
           </address>
           <p class="copy-status" role="status"></p>
         </div>
-        <form id="contact-form" action="https://api.web3forms.com/submit" method="post">
-          <input type="hidden" name="access_key" value="caaa0cb4-5ad1-4c19-a0e3-d65220048240">
-          <input type="hidden" name="from_name" value="Mary Joy's Portfolio Site">
-          <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
-          <div id="fields">
-            <div class="pair">
-              <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="120"></label>
-              <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-            </div>
-            <label>Subject <span>(optional)</span><input name="subject" type="text" maxlength="180"></label>
-            <label>Message<textarea name="message" rows="4" placeholder="Tell me about the project or role…" maxlength="5000" required></textarea></label>
-            <button type="submit" class="btn primary"><span>Send message</span><svg class="icon i-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
-            <p role="alert" class="send-error" hidden>Couldn’t send your message. Please try again or <a href="mailto:mryjybrcia@gmail.com">email me directly</a>.</p>
-          </div>
-          <div class="success" tabindex="-1" hidden>
-            <h3>Message sent</h3>
-            <p>Thanks for reaching out. I’ll be in touch soon.</p>
-            <button class="btn primary" type="reset">Send another message</button>
-          </div>
-        </form>
+        <div id="contact-form">
+          <iframe
+            src="https://link.creovantdigital.com/widget/form/xFIiJHsV6X4qf3nMIuKj"
+            style="width:100%;height:100%;border:none;border-radius:8px"
+            id="inline-xFIiJHsV6X4qf3nMIuKj"
+            data-layout="{'id':'INLINE'}"
+            data-trigger-type="alwaysShow"
+            data-trigger-value=""
+            data-activation-type="alwaysActivated"
+            data-activation-value=""
+            data-deactivation-type="neverDeactivate"
+            data-deactivation-value=""
+            data-form-name="Form 0"
+            data-height="620"
+            data-layout-iframe-id="inline-xFIiJHsV6X4qf3nMIuKj"
+            data-form-id="xFIiJHsV6X4qf3nMIuKj"
+            data-cookie-consent="true"
+            data-cookie-consent-provider="auto"
+            title="Form 0"
+            aria-label="Contact Mary Joy"
+          ></iframe>
+          <script src="https://link.creovantdigital.com/js/form_embed.js"></script>
+        </div>
       </div>
     </section>
   </main>
@@ -353,10 +356,10 @@
   </footer>
 
   <dialog id="viewer" aria-labelledby="project-title">
-    <header>
+    <div class="dialog-heading">
       <h2 id="project-title"></h2>
       <button class="circle close" aria-label="Close preview" autofocus><svg class="icon i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
-    </header>
+    </div>
     <div class="screens" role="group" aria-label="Screenshot size">
       <button data-screen="desktop" aria-pressed="true"><svg class="icon i-monitor" aria-hidden="true"><use href="#i-monitor"/></svg> Desktop</button>
       <button data-screen="mobile" aria-pressed="false"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg> Mobile</button>
@@ -369,10 +372,10 @@
   </dialog>
 
   <dialog id="assistant" aria-labelledby="assistant-title">
-    <header>
+    <div class="dialog-heading">
       <h2 id="assistant-title">Portfolio assistant</h2>
       <button class="circle close" aria-label="Close assistant"><svg class="icon i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
-    </header>
+    </div>
     <div id="conversation" role="log" aria-label="Questions and answers" tabindex="0">
       <p>Hi! I can answer questions about Mary Joy using the information on this page. What would you like to know?</p>
     </div>
